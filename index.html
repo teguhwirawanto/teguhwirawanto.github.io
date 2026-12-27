@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teguh Wirawanto</title>
+<meta name="claude:search" content="Personal profile website and online CV of a logistics and warehouse operations professional. Visitors read the career timeline, work experience, skills, education and certificates, and find contact details. Leaf-green design in Poppins with an illustrated warehouse, forklift, pallet racking and delivery truck. Also: portfolio, resume, supply chain profile.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Teguh Wirawanto: logistics and warehouse operations, quality assurance, mechanical engineer. 9+ years of experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --deep:#14441f;      /* hijau daun tua */
+  --leaf:#2b7a30;      /* hijau daun utama */
+  --fresh:#5cb043;     /* hijau daun muda */
+  --pale:#e6f4da;      /* hijau pucat */
+  --yellow:#ffc72e;    /* kuning forklift */
+  --card:#dcae74;      /* kardus */
+  --ink:#16301b;
+  --soft:#44604a;
+  --line:#cbe2bb;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.65 Poppins,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--deep);text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:600;color:var(--deep)}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,18px)}
+.in{max-width:1240px;margin-inline:auto}
+.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Navigasi */
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding-inline:max(5vw,18px)}
+header .in{display:flex;align-items:center;justify-content:space-between;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--deep);text-decoration:none;min-height:44px}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px}
+nav a{padding:10px 14px;border-radius:8px;font-weight:500;font-size:15px;text-decoration:none}
+nav a:hover{background:var(--pale)}
+#menu{display:none}
+
+/* Hero */
+.hero{position:relative;background:var(--leaf);color:#fff;overflow:hidden;isolation:isolate;padding-inline:max(5vw,18px)}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.mini{display:none}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:32px;min-height:min(720px,calc(100vh - 68px))}
+.say{padding-block:clamp(48px,7vw,96px) 230px}
+h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02;font-weight:700;letter-spacing:-.03em}
+.role{font-size:clamp(19px,1.9vw,24px);line-height:1.4;font-weight:500;margin-top:20px}
+.sub{margin-top:4px;font-size:17px;color:#e3f5d6}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:10px;border:2px solid transparent;font:600 16px/1.2 Poppins,"Segoe UI",Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.y{background:var(--yellow);color:#2b2100}
+.btn.y:hover{background:#ffd65f}
+.btn.o{border-color:#fff;color:#fff;background:#14441f66}
+.btn.o:hover{background:var(--deep)}
+.face{align-self:center;justify-self:center;width:min(100%,400px);aspect-ratio:1;margin-bottom:90px;border-radius:50%;border:12px solid #fff;overflow:hidden;box-shadow:0 0 0 8px var(--yellow),0 22px 0 8px #0d331647}
+.face img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.03)}
+.lift{animation:drive 7s ease-in-out infinite alternate}
+@keyframes drive2{from{transform:translateX(0)}to{transform:translateX(90px)}}
+@keyframes drive{from{transform:translateX(-46px)}to{transform:translateX(34px)}}
+
+/* Angka */
+.nums{background:var(--yellow);color:#2b2100;padding-inline:max(5vw,18px)}
+.nums dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:26px}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.nums dd{font-size:clamp(38px,4.6vw,58px);line-height:1;font-weight:700;letter-spacing:-.03em}
+.nums dt{font-weight:500;margin-top:6px;line-height:1.35}
+
+/* Profil */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:start}
+.about p.big{font-size:clamp(18px,1.6vw,21px);line-height:1.65;margin-top:22px}
+.str{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 32px}
+.str svg,.job .ico{width:52px;height:52px;padding:12px;border-radius:12px;background:var(--leaf);color:#fff}
+.str h3{margin-top:14px}
+.str p{color:var(--soft);margin-top:4px}
+
+/* Perjalanan karier */
+.route{background:var(--pale)}
+.gantt{margin-top:36px;display:grid;gap:18px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/10% 100%}
+.gantt a{display:block;text-decoration:none;padding-block:4px}
+.gantt span{display:block;line-height:1.4}
+.gantt b{font-weight:600;color:var(--deep)}
+.gantt i{display:block;height:46px;margin-top:6px;border-radius:5px;margin-left:var(--s);width:var(--w);background:repeating-linear-gradient(90deg,#0000 0 9px,#00000024 9px 12px),var(--c,var(--leaf));border-block:4px solid #00000030}
+.gantt a:hover i{filter:brightness(1.08)}
+.gantt .t{padding-left:var(--p,0)}
+.axis{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:3px solid var(--deep);font-weight:600;color:var(--deep)}
+
+/* Pengalaman */
+.job{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px clamp(28px,5vw,72px);padding-block:44px;border-top:2px solid var(--line)}
+.job:first-of-type{margin-top:36px}
+.job:last-of-type{padding-bottom:0}
+.job h3{font-size:24px;margin-top:16px;line-height:1.2}
+.co{font-weight:600;color:var(--leaf);margin-top:6px}
+.when{color:var(--soft);margin-top:6px}
+.now{display:inline-block;margin-top:12px;padding:3px 12px;border-radius:6px;background:var(--yellow);color:#2b2100;font-weight:600;font-size:14px}
+.job li{position:relative;padding-left:30px;break-inside:avoid;margin-bottom:12px}
+.job li::before{content:"";position:absolute;left:0;top:6px;width:15px;height:14px;border-radius:2px;background:linear-gradient(90deg,#0000 40%,#f6e2bf 40% 60%,#0000 60%) top/100% 6px no-repeat,var(--card)}
+.job li b{font-weight:600}
+@media(min-width:1080px){.job ul{columns:2;column-gap:44px}}
+
+/* Rak keahlian */
+.skills{background:var(--leaf)}
+.skills h2{color:#fff}
+.rack{margin-top:40px;border-inline:16px solid var(--deep);background:linear-gradient(#00000014,#0000)}
+.shelf h3{background:var(--yellow);color:#2b2100;padding:7px 16px;font-size:17px;box-shadow:inset 0 -4px #0000001f}
+.shelf ul{display:flex;flex-wrap:wrap;align-items:flex-end;gap:5px;padding:26px 14px 0}
+.shelf li{display:flex;flex:1 1 auto;align-items:flex-end;justify-content:center;text-align:center;min-height:88px;padding:30px 16px 10px;font-weight:600;line-height:1.3;color:#351f05;border-radius:3px 3px 0 0;box-shadow:inset 0 -5px #0000001c,inset -7px 0 #00000014;background:linear-gradient(#f6e2bf,#f6e2bf) 50% 0/30px 17px no-repeat,var(--card)}
+.shelf li:nth-child(3n+2){min-height:114px;background-color:#e6bf8c}
+.shelf li:nth-child(4n+3){min-height:100px;background-color:#d3a063}
+.foot{display:flex;justify-content:space-between;height:12px}
+.foot::before,.foot::after{content:"";width:34px;background:var(--deep);border-radius:0 0 4px 4px}
+.foot::before{margin-left:-9px}.foot::after{margin-right:-9px}
+
+/* Pendidikan */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:36px}
+.deg{background:var(--deep);color:#fff;border-radius:16px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
+.deg h3{color:#fff;font-size:clamp(22px,2.2vw,28px);line-height:1.25}
+.deg .u{color:#c5e8b0;font-weight:500;margin-top:8px}
+.deg p.d{margin-top:16px}
+.deg dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;margin-top:auto;padding-top:28px}
+.deg div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.deg dd{font-size:clamp(28px,3vw,40px);font-weight:700;line-height:1.1;color:var(--yellow)}
+.deg dt{font-size:15px}
+.cert{display:grid;gap:20px}
+.cert article{border:2px solid var(--deep);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 44px}
+.cert article>div{padding:22px 24px}
+.cert article::after{content:"";margin:16px 14px 16px 0;background:repeating-linear-gradient(0deg,var(--deep) 0 3px,#0000 3px 5px,var(--deep) 5px 6px,#0000 6px 10px,var(--deep) 10px 14px,#0000 14px 17px)}
+.cert p{color:var(--soft);margin-top:8px}
+.cert p.co{color:var(--leaf);margin-top:4px}
+.cert a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;color:var(--leaf);text-underline-offset:4px}
+.cert a:hover{color:var(--deep)}
+.lang{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:48px}
+.lang h3{margin-right:12px;font-size:24px}
+.lang li{position:relative;padding:11px 22px 11px 40px;background:var(--pale);font-weight:600;color:var(--deep);clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%)}
+.lang li::before{content:"";position:absolute;left:19px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--leaf)}
+.lang ul{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Kontak */
+.talk{background:var(--deep);color:#fff;padding-bottom:0}
+.talk h2{color:#fff}
+.talk .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 56px;align-items:end}
+.talk .txt{padding-bottom:56px}
+.talk .lead{margin-top:14px;color:#d5edc6;max-width:44ch}
+.reach{margin-top:24px;display:grid;gap:6px}
+.reach a{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-size:clamp(17px,1.7vw,21px);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.reach a:hover{text-decoration:underline;text-underline-offset:5px}
+.reach svg{flex:none;width:26px;height:26px;color:var(--yellow)}
+.talk .btn{margin-top:18px}
+.road{height:26px;margin-inline:calc(-1*max(5vw,18px));background:linear-gradient(90deg,var(--yellow) 60%,#0000 60%) 0 50%/70px 4px repeat-x,#0c2c14}
+footer{background:#0c2c14;color:#c5e8b0;padding:16px max(5vw,18px) 24px;font-size:15px}
+
+@media(max-width:900px){
+  .hero .in{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}
+  .say{padding-block:44px 32px}
+  .face{width:min(74vw,320px);margin-bottom:190px}
+  .scene{top:auto;height:620px}
+  .hero::after{content:"";position:absolute;inset:auto 0 440px;height:182px;z-index:-1;background:linear-gradient(var(--leaf) 4%,#2b7a3000)}
+  .scene .lift{display:none}
+  .mini{display:block;position:absolute;left:max(5vw,18px);bottom:22px;width:210px;overflow:visible}
+  .mini .lift{animation-name:drive2}
+  .about,.edu,.talk .in{grid-template-columns:minmax(0,1fr)}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .talk .txt{padding-bottom:16px}
+}
+@media(max-width:760px){
+  #menu{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:10px;background:var(--pale);color:var(--deep);cursor:pointer}
+  #menu svg{width:26px;height:26px}
+  nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 16px}
+  nav.open{display:flex}
+  nav a{padding:12px 8px;font-size:17px}
+  .gantt .t{padding-left:0}
+  .gantt a+a{text-align:right}
+}
+@media(max-width:600px){.nums dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){
+  .str{grid-template-columns:minmax(0,1fr);gap:26px}
+  .rack{border-inline-width:9px}
+  .shelf ul{padding-inline:8px}
+  .shelf li,.shelf li:nth-child(n){min-height:66px;padding:24px 12px 8px;font-size:15px}
+  .act .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lift{animation:none}}
+@media print{header,.act,.talk .btn{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#2b7a30" d="M2 14 17 4l15 10v17H2z"/><path fill="#ffc72e" d="M8 17h18v14H8z"/><path fill="#14441f" d="M8 17h18v3H8zM8 23h18v2H8zM8 28h18v2H8z"/></svg>
+      Teguh Wirawanto
+    </a>
+    <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="nav" aria-label="Main">
+      <a href="#profile">Profile</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="scene" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#236b2b"/><stop offset=".5" stop-color="#2f8335"/><stop offset="1" stop-color="#6dbd4e"/></linearGradient>
+      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ffd9" stop-opacity=".34"/><stop offset="1" stop-color="#f3ffd9" stop-opacity="0"/></linearGradient>
+      <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c5a28"/><stop offset="1" stop-color="#113d1b"/></linearGradient>
+      <g id="bx"><path fill="#dcae74" d="M0 0h60v54H0z"/><path fill="#c4904f" d="M46 0h14v54H46z"/><path fill="#f6e2bf" d="M23 0h13v17H23z"/><path fill="#fff" d="M7 33h17v12H7z"/><path fill="#14441f" d="M9 36h12v2H9zM9 40h8v2H9z"/></g>
+      <g id="bs"><path fill="#ecc896" d="M0 0h44v38H0z"/><path fill="#d3a063" d="M33 0h11v38H33z"/><path fill="#fff6e2" d="M16 0h10v12H16z"/></g>
+      <g id="gb"><path fill="#9ad475" d="M0 0h60v42H0z"/><path fill="#7dbd57" d="M47 0h13v42H47z"/><path fill="#14441f" d="M18 12h20v5H18z"/></g>
+      <g id="pl"><path fill="#a8763a" d="M0 0h136v5H0zM4 5h14v7H4zM61 5h14v7H61zM118 5h14v7h-14z"/></g>
+      <g id="bay">
+        <use href="#bx" x="22" y="14"/><use href="#bx" x="84" y="14"/><use href="#pl" x="17" y="68"/>
+        <use href="#gb" x="20" y="146"/><use href="#bs" x="84" y="150"/><use href="#bs" x="126" y="150" transform="translate(-126) translate(128)"/><use href="#pl" x="17" y="188"/>
+        <use href="#bx" x="22" y="254"/><use href="#bs" x="84" y="270"/><use href="#bs" x="90" y="232"/><use href="#pl" x="17" y="308"/>
+        <use href="#bx" x="22" y="374"/><use href="#bx" x="84" y="374"/><use href="#bs" x="50" y="336"/><use href="#pl" x="17" y="428"/>
+        <path fill="#ffc72e" d="M8 80h154v11H8zM8 200h154v11H8zM8 320h154v11H8z"/>
+        <path fill="#d99f0c" d="M8 88h154v3H8zM8 208h154v3H8zM8 328h154v3H8z"/>
+        <path fill="#14441f" d="M0-20h11v464H0zM159-20h11v464h-11z"/>
+        <path fill="#0d3316" d="M-5 438h21v6H-5zM154 438h21v6h-21z"/>
+      </g>
+      <g id="wh"><circle r="25" fill="#10240f"/><circle r="12" fill="#c9d6c1"/><circle r="4" fill="#10240f"/></g>
+      <g id="lift">
+        <ellipse cx="150" cy="178" rx="160" ry="9" fill="#0b2a12"/>
+        <path fill="#10240f" d="M172-34h11v200h-11zM186-10h6v170h-6z"/>
+        <path fill="#5b6b55" d="M186 152h108v7H186z"/>
+        <g transform="translate(190 80)"><use href="#bx" x="0" y="6"/><use href="#bx" x="60" y="6"/><use href="#bs" x="36" y="-32"/><path fill="#a8763a" d="M-3 60h126v5H-3zM2 65h12v7H2zM54 65h12v7H54zM106 65h12v7h-12z"/></g>
+        <path fill="#ffc72e" d="M14 152V96q0-16 16-16h46l22 32h72v40z"/>
+        <path fill="#d99f0c" d="M14 134h156v18H14z"/>
+        <path fill="#10240f" d="M8 98q0-10 10-10h14v60H8z"/>
+        <path fill="#2b7a30" d="M84 60q0-16 16-16h8q14 0 16 16l6 44H86z"/>
+        <path fill="#ffc72e" d="M88 74h38l1 8H88z"/>
+        <path fill="none" stroke="#c78a5c" stroke-width="9" stroke-linecap="round" d="m116 66 26 18"/>
+        <circle cx="107" cy="28" r="14" fill="#c78a5c"/><path fill="#fff" d="M91 25q0-18 17-18t17 16l6 2z"/>
+        <path fill="none" stroke="#10240f" stroke-width="6" stroke-linecap="round" d="m140 112 8-32m-14 0h22"/>
+        <path fill="none" stroke="#10240f" stroke-width="8" stroke-linejoin="round" d="M62 82 74-14h76l18 124"/>
+        <use href="#wh" x="48" y="152"/><use href="#wh" x="142" y="152"/>
+      </g>
+    </defs>
+    <path fill="url(#wall)" d="M0 0h1440v720H0z"/>
+    <g fill="none" stroke="#1d5c27" stroke-width="7" opacity=".55"><path d="M0 34h1440M0 92h1440"/><path stroke-width="4" d="m0 92 60-58 60 58 60-58 60 58 60-58 60 58 60-58 60 58 60-58 60 58 60-58 60 58 60-58 60 58 60-58 60 58 60-58 60 58 60-58 60 58 60-58 60 58 60-58 60 58"/></g>
+    <path fill="url(#ray)" d="M640 0h120l-190 600H330zM960 0h120l-120 600H720zM1280 0h120l-60 600h-240z"/>
+    <g opacity=".15" transform="translate(56 268) scale(.72)"><use href="#bay"/><use href="#bay" x="159"/><use href="#bay" x="318"/><use href="#bay" x="477"/><use href="#bay" x="636"/></g>
+    <path fill="url(#flr)" d="M0 586h1440v134H0z"/>
+    <path fill="#0e3517" d="M744 590h696v16H730z"/>
+    <g transform="translate(752 152)"><use href="#bay"/><use href="#bay" x="159"/><use href="#bay" x="318"/><use href="#bay" x="477"/><use href="#bay" x="636"/></g>
+    <path fill="#ffc72e" d="M0 690h1440v7H0z"/>
+    <g class="lift"><use href="#lift" x="610" y="498"/></g>
+  </svg>
+  <svg class="mini" viewBox="0 -40 320 230" aria-hidden="true"><g class="lift"><use href="#lift"/></g></svg>
+  <div class="in">
+    <div class="say">
+      <h1>Teguh Wirawanto</h1>
+      <p class="role">Logistics &amp; Warehouse Operations</p>
+      <p class="sub">Quality Assurance | Mechanical Engineer</p>
+      <div class="act">
+        <a class="btn y" href="#contact">Contact me</a>
+        <a class="btn o" href="#experience">View experience</a>
+      </div>
+    </div>
+    <figure class="face"><img src="assets/teguh-wirawanto.jpg" width="800" height="800" alt="Portrait of Teguh Wirawanto in a black suit and tie"></figure>
+  </div>
+</section>
+
+<section class="nums" aria-label="Highlights">
+  <dl class="in">
+    <div><dt>Years of experience</dt><dd>9+</dd></div>
+    <div><dt>Personnel led daily</dt><dd>107</dd></div>
+    <div><dt>Leading companies</dt><dd>4</dd></div>
+    <div><dt>Languages spoken</dt><dd>5</dd></div>
+  </dl>
+</section>
+
+<section class="band" id="profile">
+  <div class="in about">
+    <div>
+      <h2>Profile</h2>
+      <p class="big">I like to learn new cases that are interesting and challenging at work, and I focus on finding the best alternative solutions to various problems. I have skills in leadership, public speaking, administration, engineering design, and material testing. I am also good at communication and teamwork, and open to learning new things.</p>
+    </div>
+    <div class="str">
+      <article><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.8.8-1 1.500-1 2H9c0-.5-.2-1.200-1-2z"/></svg><h3>Problem Solving</h3><p>Enjoys interesting, challenging cases and seeks the best alternative solutions.</p></article>
+      <article><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4zM18 9a4 4 0 0 1 0 6"/></svg><h3>Leadership &amp; Public Speaking</h3><p>Leads large warehouse teams toward daily targets, safely.</p></article>
+      <article><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></svg><h3>Communication &amp; Teamwork</h3><p>Coordinates smoothly with cross-functional teams.</p></article>
+      <article><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.500"/><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4M5.300 5.300l2.800 2.800M15.900 15.900l2.800 2.800M18.700 5.300l-2.800 2.800M8.100 15.900l-2.800 2.800"/></svg><h3>Engineering Mindset</h3><p>Skilled in engineering design and material testing; open to learning new things.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band route" id="journey">
+  <div class="in">
+    <h2>Career journey</h2>
+    <!-- s = mulai, w = lama kerja, dalam % dari Mar 2017 sampai Des 2026 (118 bulan) -->
+    <div class="gantt">
+      <a href="#astra" style="--s:0%;--w:65.3%"><span class="t"><b>2017, Astra Honda Motor</b><br>Warehouse Staff</span><i></i></a>
+      <a href="#hitachi" style="--s:65.3%;--w:13.5%;--p:65.3%;--c:#5cb043"><span class="t"><b>2023, Hitachi Astemo</b><br>Quality Assurance</span><i></i></a>
+      <a href="#biyan" style="--s:78%;--w:14.4%;--p:78%"><span class="t"><b>2024, Biyan Internasional</b><br>Operation Supervisor</span><i></i></a>
+      <a href="#byd" style="--s:91.5%;--w:8.5%;--c:#ffc72e;text-align:right"><span class="t"><b>2026, BYD Auto Indonesia</b><br>Logistics Assistant</span><i></i></a>
+    </div>
+    <div class="axis"><span>Mar 2017</span><span>Today</span></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="in">
+    <h2>Work experience</h2>
+
+    <article class="job" id="byd">
+      <div>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.500" cy="18" r="2"/></svg>
+        <h3>Logistics Assistant</h3>
+        <p class="co">PT BYD Auto Indonesia</p>
+        <p class="when">Mar 2026 – Present<br><span id="dur">10 mos</span></p>
+        <span class="now">Current</span>
+      </div>
+      <ul>
+        <li>Support and coordinate daily warehouse and logistics operations to ensure efficient inbound, outbound, storage, and material handling processes.</li>
+        <li>Lead and coordinate a team of approximately <b>107 warehouse personnel</b> to achieve daily operational targets (Knock-Down process) while maintaining productivity, quality, and safety standards.</li>
+        <li>Assign daily tasks, monitor team performance, and provide operational guidance to ensure smooth workflow execution.</li>
+        <li>Coordinate with IQC, Receiving, KD Business, and cross-functional teams to resolve operational issues.</li>
+        <li>Monitor inventory movement and maintain accurate warehouse records in accordance with company procedures using <b>WMS &amp; SAP</b> systems.</li>
+        <li>Prepare daily, weekly, and monthly operational reports and support KPI monitoring to evaluate warehouse performance and identify improvement opportunities.</li>
+        <li>Ensure compliance with company SOPs, 5S practices, and workplace safety (K3) regulations throughout daily operations.</li>
+        <li>Support continuous improvement initiatives by identifying operational bottlenecks and implementing effective process improvements.</li>
+        <li>Assist in manpower planning and resource allocation to maximize operational efficiency and meet production schedules.</li>
+      </ul>
+    </article>
+
+    <article class="job" id="biyan">
+      <div>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.500"/><circle cx="18" cy="20" r="1.500"/><path d="M2 3h3l2.500 12.500h11L21 7H6"/></svg>
+        <h3>Operation Supervisor (Warehouse)</h3>
+        <p class="co">PT Biyan Internasional Bahagia</p>
+        <p class="when">Nov 2024 – Mar 2026<br>1 yr 5 mos</p>
+      </div>
+      <ul>
+        <li>Supervised operational activities using <b>Odoo (ERP)</b> (inbound, put-away (storage), picking, packing, and outbound), ensuring processes ran smoothly and in compliance with the established SLA.</li>
+        <li>Monitored B2C e-commerce delivery operations across <b>Shopee, TikTok Shop, and Lazada</b> to maintain on-time delivery and operational efficiency.</li>
+        <li>Monitored warehouse utilities (space utilization, equipment, and facilities) to ensure optimal usage and cost efficiency.</li>
+        <li>Ensured stock was always properly recorded and carried out cycle counts to prevent shortages or excess of goods in the warehouse.</li>
+        <li>Coordinated with marketing, sales support, and logistics to ensure goods were available on time and according to demand.</li>
+        <li>Analyzed and optimized work processes to increase productivity, reduce costs, and enhance efficiency.</li>
+        <li>Led and trained warehouse staff to ensure compliance with SOP and safety standards.</li>
+        <li>Prepared daily and weekly reports on warehouse operations, stock of goods, and employee productivity.</li>
+      </ul>
+    </article>
+
+    <article class="job" id="hitachi">
+      <div>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7"/><path d="m21 21-5.500-5.500M7.500 10.500l2 2 4-4"/></svg>
+        <h3>Quality Assurance Staff</h3>
+        <p class="co">PT Hitachi Astemo Bekasi Powertrain Systems</p>
+        <p class="when">Aug 2023 – Nov 2024<br>1 yr 4 mos</p>
+      </div>
+      <ul>
+        <li>Carried out daily quality patrols to ensure there were no abnormalities in the quality work area.</li>
+        <li>Carried out daily Q-points in the production area to ensure no abnormalities in the parts produced and the machines used.</li>
+        <li>Identified, analyzed, and resolved abnormalities on the production line using <b>7 QC tools</b>.</li>
+        <li>Measured injector parts: flow rate, needle valve leak test (Shinben), and injector stroke value.</li>
+        <li>Carried out line and product QAV to ensure production processes and parts complied with standards (PQCS, FMEA, PIS, and Hinshi).</li>
+        <li>Coordinated with other departments to analyze and resolve customer claims.</li>
+      </ul>
+    </article>
+
+    <article class="job" id="astra">
+      <div>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.500 9 4.800v9.400l-9 4.800-9-4.800V7.300zM3 7.300l9 4.900 9-4.900M12 12.200v9.300"/></svg>
+        <h3>Warehouse Staff</h3>
+        <p class="co">PT Astra Honda Motor, Karawang</p>
+        <p class="when">Mar 2017 – Jul 2023<br>6 yrs 5 mos</p>
+      </div>
+      <ul>
+        <li>Processed check-in, check-out, and Goods Receipt (GR) transactions for Advance Shipping Notices (ASN) using the <b>SAP</b> system.</li>
+        <li>Monitored customer complaints, informing suppliers of problematic parts (wrong parts, excess parts, and short parts).</li>
+        <li>Collected and recorded excess/short parts found in the local process section.</li>
+        <li>Recorded the stock of supplier delivery facilities and informed suppliers for collection.</li>
+        <li>Served as <b>Document Controller</b> for ISO 14001 &amp; ISO 9001.</li>
+        <li>Implemented the <b>Kanban system</b> to optimize workflow, reduce lead time, and improve production efficiency.</li>
+        <li>Checked part-number conformity between delivery notes and actual parts while receiving unloaded parts.</li>
+        <li>Moved unloaded R01/R04 parts to the M401 area by part group, or R02 parts to the RSTR area, using forklift and electric hand pallet.</li>
+        <li>Loaded R01/R04 parts into the elevator for distribution to the mezzanine floor.</li>
+        <li>Filled out the productivity checker form and the lift lead-time form.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="band skills" id="skills">
+  <div class="in">
+    <h2>Skills and expertise</h2>
+    <div class="rack">
+      <div class="shelf"><ul><li>Inbound &amp; Outbound</li><li>Put-away, Picking &amp; Packing</li><li>Inventory Control</li><li>Cycle Count</li></ul><h3>Inbound, storage and outbound</h3></div>
+      <div class="shelf"><ul><li>Kanban System</li><li>Knock-Down (KD) Process</li><li>Forklift &amp; Hand Pallet</li></ul><h3>Production supply and material handling</h3></div>
+      <div class="shelf"><ul><li>5S &amp; K3 Safety</li><li>7 QC Tools</li><li>FMEA / PQCS</li><li>Customer Claim Handling</li><li>KPI &amp; SLA Reporting</li><li>Manpower Planning</li></ul><h3>Quality, safety and planning</h3></div>
+      <div class="shelf"><ul><li>SAP / SAP Business One</li><li>Odoo ERP</li><li>WMS</li><li>SolidWorks</li><li>Excel</li><li>Word</li><li>PowerPoint</li></ul><h3>Systems, software and Microsoft Office</h3></div>
+      <div class="shelf"><ul><li>ISO 9001</li><li>ISO 14001</li><li>Document Control</li><li>Administration</li><li>Leadership</li></ul><h3>Standards and management</h3></div>
+    </div>
+    <div class="foot"></div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="in">
+    <h2>Education and certifications</h2>
+    <div class="edu">
+      <article class="deg">
+        <h3>Bachelor of Engineering (S1), Mechanical Engineering</h3>
+        <p class="u">Universitas Mercu Buana, Jakarta</p>
+        <p class="d">Completed studies on time in 8 semesters. Actively attended seminars both on and off campus, and obtained several national and international certificates.</p>
+        <dl>
+          <div><dt>Graduated</dt><dd>2022</dd></div>
+          <div><dt>GPA</dt><dd>3.30</dd></div>
+          <div><dt>Semesters</dt><dd>8</dd></div>
+        </dl>
+      </article>
+      <div class="cert">
+        <article><div>
+          <h3>Team Leader Certification</h3>
+          <p class="co">PT BYD Auto Indonesia, Jun 2026</p>
+          <p>Indonesia Factory Team Leader Certification, Batch 3, organized by BYD. A milestone in growing into a better leader through learning, dedication, and responsibility.</p>
+          <a href="https://drive.google.com/file/d/1TCGrivvyrVGGJFuZvp9ORWe_-8qieI3-/view?usp=sharing" target="_blank" rel="noopener" aria-label="View Team Leader certificate">View certificate</a>
+        </div></article>
+        <article><div>
+          <h3>TOEIC Certificate</h3>
+          <p class="co">ELSKILL, valid until Apr 2025</p>
+          <p>English proficiency certification (Test of English for International Communication).</p>
+          <a href="https://drive.google.com/file/d/1-h_SsDUXQTpUwC2byuQmLZXcF3UznSol/view?usp=sharing" target="_blank" rel="noopener" aria-label="View TOEIC certificate">View certificate</a>
+        </div></article>
+      </div>
+    </div>
+    <div class="lang">
+      <h3>Languages</h3>
+      <ul><li>Indonesian</li><li>English</li><li>Japanese</li><li>Mandarin</li><li>Arabic</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band talk" id="contact">
+  <div class="in">
+    <div class="txt">
+      <h2>Contact</h2>
+      <p class="lead">For opportunities in logistics, warehouse operations or quality assurance, reach me by email or phone.</p>
+      <div class="reach">
+        <a href="mailto:teguhwirawanto99@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>teguhwirawanto99@gmail.com</a>
+        <a href="tel:+6287730868707"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.500h10v19H7zM11 18.500h2"/></svg>+62 877-3086-8707</a>
+      </div>
+      <button class="btn y" id="copy" type="button">Copy email address</button>
+    </div>
+    <svg viewBox="0 0 640 270" aria-hidden="true">
+      <path fill="#1c5a28" d="M0 270V120l110-62 110 62v150z"/><path fill="#2b7a30" d="M0 120l110-62 110 62v14L110 74 0 134z"/><path fill="#0c2c14" d="M42 158h136v112H42z"/>
+      <use href="#bx" transform="translate(56 216)"/><use href="#bx" transform="translate(116 216)"/><use href="#gb" transform="translate(84 174)"/>
+      <path fill="#5cb043" d="M232 66h258v158H232z"/><path fill="#7ccb5c" d="M232 66h258v12H232z"/><path fill="#2b7a30" d="M232 208h258v16H232z"/>
+      <path stroke="#479a33" stroke-width="4" d="M256 82v122M280 82v122M304 82v122M418 82v122M442 82v122M466 82v122"/>
+      <path fill="#fff" d="M326 112h70v64h-70z"/><path fill="none" stroke="#2b7a30" stroke-width="5" stroke-linejoin="round" d="m361 122 23 11v24l-23 11-23-11v-24zM338 133l23 11 23-11M361 144v24"/>
+      <path fill="#ffc72e" d="M498 106h64q12 0 17 11l23 49q4 8 4 16v42H498z"/><path fill="#d99f0c" d="M498 206h108v18H498z"/><path fill="#d8f1f0" d="M520 122h38q6 0 9 6l17 38h-64z"/><path fill="#fff6c9" d="M594 186h12v14h-12z"/><path fill="#10240f" d="M226 224h390v10H226z"/>
+      <use href="#wh" transform="translate(284 242)"/><use href="#wh" transform="translate(344 242)"/><use href="#wh" transform="translate(554 242)"/>
+    </svg>
+  </div>
+  <div class="road"></div>
+</section>
+</main>
+
+<footer><div class="in">© 2026 Teguh Wirawanto</div></footer>
+
+<script>
+{
+  const menu=document.getElementById('menu'), nav=document.getElementById('nav');
+  const show=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+  menu.addEventListener('click',()=>show(!nav.classList.contains('open')));
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))show(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
+
+  // Lama kerja di posisi sekarang dihitung otomatis sejak Maret 2026
+  const d=new Date(), m=(d.getFullYear()-2026)*12+d.getMonth()-2+1;
+  if(m>0){
+    const y=Math.floor(m/12), r=m%12;
+    document.getElementById('dur').textContent=[y&&y+(y>1?' yrs':' yr'),r&&r+(r>1?' mos':' mo')].filter(Boolean).join(' ');
+  }
+
+  const copy=document.getElementById('copy');
+  copy.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('teguhwirawanto99@gmail.com');copy.textContent='Email address copied'}
+    catch{copy.textContent='Select the address above to copy'}
+    setTimeout(()=>copy.textContent='Copy email address',2500);
+  });
+}
+</script>
+</body>
+</html>
