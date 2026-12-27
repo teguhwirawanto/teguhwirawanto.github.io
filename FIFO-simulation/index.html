@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="game.css?v=2">
 </head>
 <body>
 
@@ -39,7 +39,8 @@
   <h1>FIFO simulation</h1>
   <div class="tools">
     <button id="hint" type="button" aria-pressed="true">Hints on</button>
-    <button id="snd" type="button" aria-pressed="true">Sound on</button>
+    <button id="mus" type="button" aria-pressed="true">Music on</button>
+    <button id="snd" type="button" aria-pressed="true">SFX on</button>
     <button id="pause" type="button">Pause</button>
   </div>
 </header>
@@ -92,6 +93,7 @@
       </div>
     </section>
     <div id="fx" aria-hidden="true"></div>
+    <div id="cargo" aria-hidden="true"></div>
   </div>
 
   <div id="over">
@@ -137,6 +139,7 @@
 </main>
 
 <footer><div class="in"><span>A simplified simulation of a fictional plant.</span><a href="../">Back to Teguh Wirawanto's profile</a></div></footer>
-<script src="game.js"></script>
+<script src="audio.js?v=2"></script>
+<script src="game.js?v=2"></script>
 </body>
 </html>

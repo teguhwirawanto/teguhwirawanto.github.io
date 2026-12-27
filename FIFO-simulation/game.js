@@ -29,7 +29,9 @@ const put=(el,html)=>{if(el._h!==html){el._h=html;el.innerHTML=html}};
 const label=(el,t)=>{if(el._l!==t){el._l=t;el.setAttribute('aria-label',t)}};
 
 /* ---------- Keadaan ---------- */
-let S, shift=0, running=false, paused=false, hints=true, sound=store.get('mute')!=='1', msgT=0;
+let S, shift=0, running=false, paused=false, hints=true, msgT=0;
+let musicOn=store.get('music')!=='0', sfxOn=(store.get('sfx')??(store.get('mute')==='1'?'0':'1'))!=='0';
+const sfx=Sound.play;
 
 function order(i){
   while(S.orders.length<=i){
@@ -54,63 +56,55 @@ function reset(n){
   [0,1,2].flatMap(i=>order(i).parts).forEach(t=>{S.rack[spots.pop()]={c:{t,lot:1+rnd(3),bad:false},st:'ok'}});
   S.kits=[newKit(),newKit()];
   S.docks[0]=newContainer();S.docks[0].move=0;S.next[0]=null;
-  $('fx').innerHTML='';
+  $('fx').innerHTML='';$('cargo').innerHTML='';
   V={dock:vehicle('#ffc72e',docksEl[1]),put:vehicle('#ff9d2e',laneEl[4]),pick:vehicle('#8fd16a',slotEl[16]),tug:vehicle('#ffc72e',kitsEl[0])};
   hints=S.L.hint;tools();draw();
 }
 
 /* ---------- Kendaraan ---------- */
 let V={};
-function spot(el){
-  const m=$('map').getBoundingClientRect(), r=el.getBoundingClientRect(), s=el.closest('.sec').getBoundingClientRect();
-  const f=s.bottom-m.top-9;
-  return{x:r.left+r.width/2-m.left,f,h:Math.max(0,f-(r.bottom-m.top))};
+// Forklift selalu di lantai section asalnya. h = tinggi muatan dari lantai itu, minus berarti diturunkan ke section di bawahnya
+function spot(el,home){
+  const m=$('map').getBoundingClientRect(), r=el.getBoundingClientRect(), f=home.getBoundingClientRect().bottom-m.top-9;
+  return{x:r.left+r.width/2-m.left,f,h:f-(r.bottom-m.top)};
 }
 function vehicle(color,home){
   const el=document.createElement('div');el.className='v';
-  el.innerHTML=`<div class="fl"><svg class="b" style="--vc:${color}"><use href="#truck"/></svg><i class="mast"></i><i class="fork"></i><div class="ld"></div></div>`;
+  el.innerHTML=`<div class="fl"><svg class="b" style="--vc:${color}"><use href="#truck"/></svg><i class="mast"></i><i class="fork"></i></div>`;
   $('fx').append(el);
-  const p=spot(home);
-  return{el,fl:el.firstChild,ld:el.querySelector('.ld'),mast:el.querySelector('.mast'),fork:el.querySelector('.fork'),q:[],j:null,x:p.x,f:p.f,h:0,dir:1};
+  const ld=document.createElement('div'), sec=home.closest('.sec'), p=spot(home,sec);
+  ld.className='ld';$('cargo').append(ld);
+  return{el,sec,fl:el.firstChild,ld,mast:el.querySelector('.mast'),fork:el.querySelector('.fork'),q:[],j:null,x:p.x,f:p.f,h:0,dir:1};
 }
 const mix=(a,b,k)=>a+(b-a)*k, ease=k=>k<.5?2*k*k:1-((2-2*k)**2)/2;
 function start(v,to){
-  const p=spot(typeof to==='function'?to():to), m=$('map');
+  const p=spot(typeof to==='function'?to():to,v.sec), m=$('map');
   v.a={x:v.x,f:v.f,h:v.h};v.t=0;
-  v.len=.2+1.05*Math.hypot(p.x-v.x,p.f-v.f)/Math.hypot(m.clientWidth,m.clientHeight*.6);
+  v.len=.3+1.1*Math.hypot(p.x-v.x,p.h/2)/Math.hypot(m.clientWidth,m.clientHeight*.6);
   if(Math.abs(p.x-v.x)>6)v.dir=p.x>v.x?1:-1;
 }
 function drive(v,dt){
   if(!v.j){v.j=v.q.shift();if(!v.j){v.h=Math.max(0,v.h-dt*260);return}v.p=0;start(v,v.j.a)}
   v.t+=dt;
-  const to=v.p?v.j.b:v.j.a, p=spot(typeof to==='function'?to():to), k=Math.min(1,v.t/v.len), e=ease(k);
-  v.x=mix(v.a.x,p.x,e);v.f=mix(v.a.f,p.f,e);
-  v.h=k<.5?mix(v.a.h,0,k*2):mix(0,p.h,(k-.5)*2);
+  const to=v.p?v.j.b:v.j.a, p=spot(typeof to==='function'?to():to,v.sec), k=Math.min(1,v.t/v.len), on=(a,b)=>ease(Math.max(0,Math.min(1,(k-a)/(b-a))));
+  // Turunkan garpu, jalan di lantai, baru angkat: muatan tidak menyapu peti lain
+  v.f=p.f;v.x=mix(v.a.x,p.x,on(v.a.h>4?.2:0,.72));
+  v.h=k<.5?mix(v.a.h,0,on(0,.22)):mix(0,p.h,on(.72,1));
   if(v.t>=v.len+.12){
-    if(!v.p){v.j.pick();v.ld.className='ld'+(v.j.wide?' wide':'');v.ld.innerHTML=v.j.html;v.p=1;start(v,v.j.b)}
-    else{const j=v.j;v.j=null;v.ld.innerHTML='';v.ld.className='ld';j.drop()}
+    if(!v.p){v.j.pick();v.ld.className='ld'+(v.j.wide?' wide':'');v.ld.innerHTML=`<div>${v.j.html}</div>`;v.p=1;start(v,v.j.b)}
+    else{const j=v.j;v.j=null;v.ld.innerHTML='';v.ld.className='ld';v.h=Math.max(0,v.h);j.drop()}
   }
 }
 function place(v){
-  const s=getComputedStyle(document.documentElement).getPropertyValue('--vs')||1;
+  const css=getComputedStyle(document.documentElement), s=+css.getPropertyValue('--vs')||1, l=+css.getPropertyValue('--ls')||1;
   v.el.style.transform=`translate(${v.x}px,${v.f}px) scale(${s})`;
   v.fl.style.transform=`scaleX(${v.dir})`;
-  v.ld.style.transform=`scaleX(${v.dir})`;
-  const h=v.h/s;
-  v.ld.style.bottom=h+'px';v.fork.style.bottom=h+1+'px';v.mast.style.height=Math.max(58,h+44)+'px';
+  v.ld.style.transform=`translate(${v.x}px,${v.f-v.h-2}px) scale(${l})`;
+  const h=Math.max(0,v.h)/s;
+  v.fork.style.bottom=h+1+'px';v.mast.style.height=Math.max(58,h+44)+'px';
 }
 
-/* ---------- Suara dan pesan ---------- */
-let ac;
-function beep(f,d=.09,type='triangle',at=0){
-  if(!sound||!running)return;
-  try{
-    ac??=new (window.AudioContext||window.webkitAudioContext)();
-    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
-    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
-    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
-  }catch{}
-}
+/* ---------- Pesan ---------- */
 function say(t,kind='',hold=2.6){$('say').textContent=t;$('say').className=kind;msgT=hold}
 function points(n){S.score+=n}
 
@@ -118,32 +112,32 @@ function points(n){S.score+=n}
 function openDock(i){
   const c=S.docks[i];
   if(!c||c.move||c.open)return;
-  c.open=true;beep(330);say(`Unloading container lot ${c.lot} to the handover lane.`);
+  c.open=true;sfx('door');say(`Unloading container lot ${c.lot} to the handover lane.`);
 }
 function tapLane(i){
   const l=S.lane[i];
   if(!l||l.st!=='ok')return;
   if(S.sel===i){
     const j=S.rack.findIndex(r=>!r);
-    if(j<0)return say('The rack is full. Pick parts for a kit first.','bad');
+    if(j<0)return sfx('no'),say('The rack is full. Pick parts for a kit first.','bad');
     return putAway(j);
   }
-  S.sel=i;beep(440);
+  S.sel=i;sfx('scan');
   say(l.c.bad?`This ${T[l.c.t]} case is torn. Send it to the hold area.`:`${T[l.c.t]}, lot ${l.c.lot}: choose an empty rack slot.`);
 }
 function putAway(j){
   const i=S.sel,c=S.lane[i].c;
-  S.lane[i].st='out';S.sel=null;S.rack[j]={c,st:'res'};beep(520);
-  V.put.q.push({a:laneEl[i],b:slotEl[j],html:crate(c),pick(){S.lane[i]=null},drop(){S.rack[j].st='ok'}});
+  S.lane[i].st='out';S.sel=null;S.rack[j]={c,st:'res'};sfx('tap');
+  V.put.q.push({a:laneEl[i],b:slotEl[j],html:crate(c),pick(){S.lane[i]=null},drop(){S.rack[j].st='ok';sfx('rack')}});
 }
 function toHold(){
-  if(S.sel===null)return say('Tap a torn case at handover first, then the hold area.');
+  if(S.sel===null)return sfx('no'),say('Tap a torn case at handover first, then the hold area.');
   const i=S.sel,c=S.lane[i].c;
-  S.lane[i].st='out';S.sel=null;
+  S.lane[i].st='out';S.sel=null;sfx('tap');
   V.put.q.push({a:laneEl[i],b:$('hold'),html:crate(c),pick(){S.lane[i]=null},drop(){
     S.pool.unshift(c.t);
-    if(c.bad){points(PTS.hold);beep(660);say(`Good catch. Supplier claim opened for the ${T[c.t]} case. +15`,'good')}
-    else{points(PTS.waste);beep(160,.2,'square');say(`That ${T[c.t]} case was fine. −20`,'bad')}
+    if(c.bad){points(PTS.hold);sfx('good');say(`Good catch. Supplier claim opened for the ${T[c.t]} case. +15`,'good')}
+    else{points(PTS.waste);sfx('bad');say(`That ${T[c.t]} case was fine. −20`,'bad')}
   }});
 }
 function pickCase(j){
@@ -152,25 +146,25 @@ function pickCase(j){
   const c=r.c;
   let to=null,k=0;
   for(;k<2&&!to;k++)if(!S.kits[k].busy)to=S.kits[k].s.find(s=>s.t===c.t&&s.st==='need');
-  if(!to)return say(`No open kit needs ${T[c.t]} right now. Check the lists at P Point.`);
+  if(!to)return sfx('no'),say(`No open kit needs ${T[c.t]} right now. Check the lists at P Point.`);
   k--;
   const old=Math.min(...S.rack.filter(x=>x&&x.st==='ok'&&x.c.t===c.t).map(x=>x.c.lot));
   S.picks++;
-  if(c.lot<=old){S.good++;points(PTS.fifo);beep(620);beep(820,.09,'triangle',.07);say(`FIFO pick: ${T[c.t]} lot ${c.lot}. +10`,'good',1.4)}
-  else{points(PTS.lifo);beep(150,.25,'square');say(`FIFO broken: lot ${c.lot} left while ${T[c.t]} lot ${old} is still on the rack. −25`,'bad',4)}
+  if(c.lot<=old){S.good++;points(PTS.fifo);sfx('good');say(`FIFO pick: ${T[c.t]} lot ${c.lot}. +10`,'good',1.4)}
+  else{points(PTS.lifo);sfx('bad');say(`FIFO broken: lot ${c.lot} left while ${T[c.t]} lot ${old} is still on the rack. −25`,'bad',4)}
   r.st='out';to.st='res';
   // Sel kit digambar ulang tiap berubah, jadi dicari lagi setiap saat
-  const at=S.kits[k].s.indexOf(to),cell=()=>kitsEl[k].children[1].children[at]||kitsEl[k];
-  V.pick.q.push({a:slotEl[j],b:cell,html:crate(c),pick(){S.rack[j]=null},drop(){to.st='ok';to.c=c}});
+  const kit=S.kits[k],at=kit.s.indexOf(to),cell=()=>kitsEl[k].children[1].children[at]||kitsEl[k];
+  V.pick.q.push({a:slotEl[j],b:cell,html:crate(c),pick(){S.rack[j]=null},drop(){to.st='ok';to.c=c;sfx(ready(kit)?'ready':'thud')}});
 }
 const ready=k=>!k.busy&&k.s.every(s=>s.st==='ok');
 const sideFree=()=>!S.line.buf&&!S.line.res;
 function supply(i){
   const k=S.kits[i];
   if(!ready(k)||!sideFree())return;
-  k.busy=true;S.line.res=true;beep(392);beep(523,.12,'triangle',.09);
+  k.busy=true;S.line.res=true;sfx('horn');
   say(`Kit for car ${k.o.no} is on its way to line-side.`,'good');
-  V.tug.q.push({a:kitsEl[i],b:$('buf'),wide:true,html:k.s.map(s=>mini(s.t)).join(''),pick(){S.kits[i]=newKit()},drop(){S.line.buf=k;S.line.res=false}});
+  V.tug.q.push({a:kitsEl[i],b:$('buf'),wide:true,html:k.s.map(s=>mini(s.t)).join(''),pick(){S.kits[i]=newKit()},drop(){S.line.buf=k;S.line.res=false;sfx('thud')}});
 }
 
 /* Langkah berikutnya yang paling berguna, dipakai untuk petunjuk */
@@ -196,13 +190,14 @@ function next(){
 
 /* ---------- Simulasi ---------- */
 function tick(dt){
+  if(S.time<=10&&Math.ceil(S.time)!==Math.ceil(S.time-dt))sfx('tick');
   S.time-=dt;msgT-=dt;
   // Dock
   S.docks.forEach((c,i)=>{
-    if(!c){S.next[i]-=dt;if(S.next[i]<=0)S.docks[i]=newContainer();return}
+    if(!c){S.next[i]-=dt;if(S.next[i]<=0){S.docks[i]=newContainer();sfx('truck')}return}
     if(c.move>0)c.move=Math.max(0,c.move-dt*.9);
     else if(c.gone!==undefined){c.gone+=dt*.9;if(c.gone>=1){S.docks[i]=null;S.next[i]=4}}
-    else if(!c.open){c.wait-=dt;if(c.wait<=0){c.wait=S.L.wait;S.late++;points(PTS.late);beep(180,.3,'square');say(`Container lot ${c.lot} waited too long. Demurrage fee −30`,'bad',4)}}
+    else if(!c.open){c.wait-=dt;if(c.wait<=0){c.wait=S.L.wait;S.late++;points(PTS.late);sfx('fee');say(`Container lot ${c.lot} waited too long. Demurrage fee −30`,'bad',4)}}
   });
   if(!V.dock.j&&!V.dock.q.length){
     const free=S.lane.findIndex(l=>!l);
@@ -210,7 +205,7 @@ function tick(dt){
     if(free>=0&&i!==undefined){
       const c=S.docks[i],x=c.cases[c.cases.length-1];
       S.lane[free]={c:x,st:'res'};
-      V.dock.q.push({a:docksEl[i],b:laneEl[free],html:crate(x),pick(){c.cases.pop();if(!c.cases.length)c.gone=0},drop(){S.lane[free].st='ok'}});
+      V.dock.q.push({a:docksEl[i],b:laneEl[free],html:crate(x),pick(){c.cases.pop();if(!c.cases.length)c.gone=0},drop(){S.lane[free].st='ok';sfx('thud')}});
     }
   }
   for(const k in V)drive(V[k],dt);
@@ -221,14 +216,17 @@ function tick(dt){
     A.t+=dt;
     if(A.i<A.kit.s.length){
       if(A.t>=FIT){
-        const c=A.kit.s[A.i++].c;A.t=0;beep(260,.05,'square');
+        const c=A.kit.s[A.i++].c;A.t=0;sfx({bod:'clang',whl:'wrench'}[c.t]||'drill');
         if(c.bad){A.t=-4;points(PTS.bad);say(`Damaged ${T[c.t]} reached the line. Rework stops the station. −40`,'bad',4)}
       }
     }else if(A.t>=1.5){
-      A.kit=null;S.cars++;points(PTS.car);[523,659,784].forEach((f,i)=>beep(f,.14,'triangle',i*.1));
+      A.kit=null;S.cars++;points(PTS.car);S.halt=0;sfx('car');
       say(S.cars===S.L.goal?`Target reached: ${S.cars} cars. Keep going for a higher score.`:`Car ${S.cars} rolled off the line. +100`,'good');
     }
-  }else if(S.began){S.stop+=dt;S.score+=PTS.stop*dt}
+  }else if(S.began){
+    S.stop+=dt;S.score+=PTS.stop*dt;
+    S.halt=(S.halt||0)+dt;if(S.halt>=1.2&&S.halt-dt<1.2)sfx('alarm');
+  }
   if(S.time<=0){S.time=0;finish()}
 }
 
@@ -317,7 +315,7 @@ function draw(){
 /* ---------- Layar awal dan hasil ---------- */
 const best=n=>{const b=store.get('best'+n);return b?`Best ${b}`:`Target ${SHIFTS[n].goal} cars`};
 function menu(){
-  running=false;$('over').hidden=false;
+  running=false;Sound.quiet();$('over').hidden=false;
   $('box').innerHTML=`<h2>Keep the EV line running</h2><p>Unload Knock-Down containers, store the cases, pick the oldest lot first and supply complete kits so the plant can build cars.</p>
   <div class="picks">${SHIFTS.map((s,i)=>`<button type="button" data-go="${i}">${s.n}<small>${s.d}</small><em>${best(i)}</em></button>`).join('')}</div>`;
 }
@@ -326,6 +324,7 @@ function finish(){
   const score=Math.round(S.score), won=S.cars>=S.L.goal, stars=[won,won&&acc()>=95,won&&S.stop<=STOP_OK].filter(Boolean).length;
   const old=store.get('best'+shift), rec=old===null||score>+old;
   if(rec)store.set('best'+shift,score);
+  Sound.quiet();sfx(won?'win':'lose');
   $('over').hidden=false;
   $('box').innerHTML=`<h2>${won?'Shift target reached':`${S.L.goal-S.cars} car${S.L.goal-S.cars>1?'s':''} short of target`}</h2>
   <div class="stars" role="img" aria-label="${stars} of 3 stars">${[0,1,2].map(i=>`<svg class="${i<stars?'on':''}" viewBox="0 0 24 24"><path d="m12 2 3 6.700 7.300.8-5.400 4.900 1.500 7.200L12 18l-6.400 3.600 1.500-7.200L1.700 9.500 9 8.700z"/></svg>`).join('')}</div>
@@ -333,15 +332,15 @@ function finish(){
   <dl class="sum"><div><dt>Cars built</dt><dd>${S.cars} of ${S.L.goal}</dd></div><div><dt>FIFO accuracy</dt><dd>${acc()}% of ${S.picks} picks</dd></div><div><dt>Line stop</dt><dd>${Math.floor(S.stop)} s</dd></div><div><dt>Demurrage fees</dt><dd>${S.late}</dd></div><div><dt>Score${rec?' (new best)':''}</dt><dd>${score}</dd></div></dl>
   <div class="row">${won&&shift<2?`<button type="button" data-go="${shift+1}">Start ${SHIFTS[shift+1].n.toLowerCase()}</button>`:''}<button type="button" data-go="${shift}">Play again</button><button type="button" data-menu>Choose shift</button></div>`;
 }
-function go(n){reset(n);$('over').hidden=true;running=true;paused=false;msgT=0;tools();if(innerWidth>860)scrollTo(0,0);else $('game').scrollIntoView({block:'start'})}
+function go(n){reset(n);$('over').hidden=true;running=true;paused=false;msgT=0;tools();Sound.begin(n);if(innerWidth>860)scrollTo(0,0);else $('game').scrollIntoView({block:'start'})}
 function pause(p){
   if(!running)return;
-  paused=p;tools();$('over').hidden=!p;
+  paused=p;tools();Sound.pause(p);$('over').hidden=!p;
   if(p)$('box').innerHTML=`<h2>Paused</h2><p>The plant waits for you.</p><div class="row"><button type="button" data-resume>Resume</button><button type="button" data-go="${shift}">Restart shift</button><button type="button" data-menu>Choose shift</button></div>`;
 }
 function tools(){
   const set=(id,on,a)=>{$(id).textContent=`${a} ${on?'on':'off'}`;$(id).setAttribute('aria-pressed',on)};
-  set('hint',hints,'Hints');set('snd',sound,'Sound');$('pause').textContent=paused?'Resume':'Pause';
+  set('hint',hints,'Hints');set('mus',musicOn,'Music');set('snd',sfxOn,'SFX');$('pause').textContent=paused?'Resume':'Pause';
 }
 
 /* ---------- Kontrol ---------- */
@@ -362,7 +361,9 @@ $('box').addEventListener('click',e=>{
   else if('resume' in b.dataset)pause(false);
 });
 $('hint').onclick=()=>{hints=!hints;msgT=0;tools()};
-$('snd').onclick=()=>{sound=!sound;store.set('mute',sound?'0':'1');tools()};
+const audio=()=>{store.set('music',musicOn?'1':'0');store.set('sfx',sfxOn?'1':'0');Sound.set(musicOn,sfxOn);tools()};
+$('mus').onclick=()=>{musicOn=!musicOn;audio()};
+$('snd').onclick=()=>{sfxOn=!sfxOn;audio();sfx('tap')};
 $('pause').onclick=()=>pause(!paused);
 addEventListener('keydown',e=>{
   if(e.key==='Escape'&&S.sel!==null&&!paused)S.sel=null;
@@ -376,9 +377,9 @@ $('demo').innerHTML=[['Lot 3 leaves first: correct','',3,5,8],['Lot 8 leaves fir
 let last=0;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(running&&!paused){tick(dt);draw()}
+  if(running&&!paused){tick(dt);draw();if(running)Sound.run(Object.values(V).filter(v=>v.j).length,S.time<=20)}
   requestAnimationFrame(frame);
 }
-reset(0);menu();
+Sound.set(musicOn,sfxOn);reset(0);menu();
 addEventListener('resize',()=>{if(!running||paused)draw()});
 requestAnimationFrame(frame);
