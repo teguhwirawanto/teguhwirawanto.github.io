@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Teguh Wirawanto</title>
-<meta name="claude:search" content="Personal profile website and online CV of a logistics and warehouse operations professional. Visitors read the career timeline, work experience, skills, education and certificates, and find contact details. Leaf-green design in Poppins with an illustrated warehouse, forklift, pallet racking and delivery truck. Also: portfolio, resume, supply chain profile.">
+<meta name="claude:search" content="Personal profile website and online CV of a logistics and warehouse operations professional. Visitors read the career timeline, work experience, skills, projects, education and certificates, and find contact details. Leaf-green design in Poppins with an illustrated warehouse, forklift, pallet racking and delivery truck. Also: portfolio, resume, supply chain profile.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Teguh Wirawanto: logistics and warehouse operations, quality assurance, mechanical engineer. 9+ years of experience.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,6 +119,20 @@ h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02;font-weight:700;letter-spac
 .foot::before,.foot::after{content:"";width:34px;background:var(--deep);border-radius:0 0 4px 4px}
 .foot::before{margin-left:-9px}.foot::after{margin-right:-9px}
 
+/* Projects */
+.projects{background:var(--pale)}
+.proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.proj+.proj{margin-top:64px}
+.proj .pic{display:block;border-radius:14px;overflow:hidden;border:6px solid var(--deep);background:var(--deep)}
+.proj img{display:block;width:100%;height:auto}
+.proj h3{font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-.01em}
+.proj p{margin-top:12px}
+.proj .act{margin-top:24px}
+.btn.g{background:var(--leaf);color:#fff}
+.btn.g:hover{background:var(--deep)}
+.btn.w{background:#fff;color:var(--deep);border-color:var(--leaf)}
+.btn.w:hover{background:var(--line)}
+
 /* Pendidikan */
 .edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:36px}
 .deg{background:var(--deep);color:#fff;border-radius:16px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
@@ -166,7 +180,7 @@ footer{background:#0c2c14;color:#c5e8b0;padding:16px max(5vw,18px) 24px;font-siz
   .scene .lift{display:none}
   .mini{display:block;position:absolute;left:max(5vw,18px);bottom:22px;width:210px;overflow:visible}
   .mini .lift{animation-name:drive2}
-  .about,.edu,.talk .in{grid-template-columns:minmax(0,1fr)}
+  .about,.edu,.proj,.talk .in{grid-template-columns:minmax(0,1fr)}
   .job{grid-template-columns:minmax(0,1fr)}
   .talk .txt{padding-bottom:16px}
 }
@@ -204,6 +218,7 @@ footer{background:#0c2c14;color:#c5e8b0;padding:16px max(5vw,18px) 24px;font-siz
       <a href="#profile">Profile</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -407,6 +422,25 @@ footer{background:#0c2c14;color:#c5e8b0;padding:16px max(5vw,18px) 24px;font-siz
       <div class="shelf"><ul><li>ISO 9001</li><li>ISO 14001</li><li>Document Control</li><li>Administration</li><li>Leadership</li></ul><h3>Standards and management</h3></div>
     </div>
     <div class="foot"></div>
+  </div>
+</section>
+
+<section class="band projects" id="projects">
+  <div class="in">
+    <h2>Projects</h2>
+    <!-- Project baru: salin satu blok <article class="proj"> di bawah, lalu ganti gambar, teks, dan link -->
+    <article class="proj">
+      <a class="pic" href="FIFO-simulation/" tabindex="-1" aria-hidden="true"><img src="assets/fifo-simulation.jpg" width="1200" height="614" loading="lazy" alt=""></a>
+      <div>
+        <h3>FIFO simulation</h3>
+        <p>A browser game about supply chain and warehouse management in an electric car plant. Unload Knock-Down containers, hand over and put away the cases, pick the oldest lot first, supply P Point and the production line, then watch the parts become a finished car.</p>
+        <div class="act">
+          <a class="btn g" href="FIFO-simulation/">Play the game</a>
+          <a class="btn w" href="FIFO-simulation/#how">How to play</a>
+          <a class="btn w" href="https://github.com/teguhwirawanto/teguhwirawanto.github.io/tree/main/FIFO-simulation" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
